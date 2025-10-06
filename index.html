@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio PS - Sua Caricatura em Minutos</title>
+    
+    <!-- Botão flutuante do WhatsApp com efeito -->
+    <a href="https://wa.me/5514991989428?text=Olá! Gostaria de fazer uma encomenda de caricatura."
+       class="whatsapp-float"
+       target="_blank"
+       aria-label="Converse conosco no WhatsApp">
+      <img src="whats.png" alt="WhatsApp" />
+    </a>
+
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --dark: #1A535C;
+            --light: #F7FFF7;
+            --gray: #6C757D;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #3bbcb4;
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255,214,102,0.1) 0%, rgba(78,205,196,0.1) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transform: rotate(-5deg);
+            transition: transform 0.5s;
+        }
+        
+        .hero-image img:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Slider Section */
+        .slider-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .slider-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .slider-dot.active {
+            background: var(--primary);
+        }
+        
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.7);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .slider-btn:hover {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .prev-btn {
+            left: 20px;
+        }
+        
+        .next-btn {
+            right: 20px;
+        }
+        
+        /* Serviços */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 50px;
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Portfólio */
+        .portfolio {
+            background-color: #f8f9fa;
+            padding: 80px 0;
+        }
+        
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 2px solid var(--secondary);
+            color: var(--dark);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .portfolio-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 3/4; /* Proporção fixa para todas as imagens */
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Processo */
+        .process {
+            padding: 80px 0;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+        }
+        
+        .process-steps:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--secondary);
+            z-index: 1;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .process-step h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* Depoimentos */
+        .testimonials {
+            background: linear-gradient(135deg, rgba(255,107,107,0.05) 0%, rgba(78,205,196,0.05) 100%);
+            padding: 80px 0;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-slide {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            display: none;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gray);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .testimonial-dot.active {
+            background: var(--primary);
+        }
+        
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .faq-pergunta {
+            padding: 20px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--dark);
+            transition: background-color 0.3s;
+        }
+        
+        .faq-pergunta:hover {
+            background-color: #e9ecef;
+        }
+        
+        .faq-pergunta i {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-pergunta i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-resposta {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background-color: #fff;
+        }
+        
+        .faq-item.active .faq-resposta {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-resposta p {
+            margin: 0;
+            color: var(--gray);
+        }
+        
+        /* Contato */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Botão de Encomenda WhatsApp */
+        .whatsapp-order-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .whatsapp-order-btn:hover {
+            background-color: #20bd5c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-order-btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+        
+        .footer-column p {
+            margin-bottom: 20px;
+            color: #bdc3c7;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Botão WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .whatsapp-float:hover img {
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .process-steps:before {
+                display: none;
+            }
+            
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .slide img {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .faq-pergunta {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .faq-item.active .faq-resposta {
+                padding: 15px;
+            }
+            
+            .slide img {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .services, .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 10px;
+            }
+            
+            .slider-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .prev-btn {
+                left: 10px;
+            }
+            
+            .next-btn {
+                right: 10px;
+            }
+            
+            .slide img {
+                height: 250px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-pencil-alt"></i>
+                    Studio<span>PS</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#portfolio">Portfólio</a></li>
+                        <li><a href="#processo">Processo</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </nav>
+                <a href="https://wa.me/5514991989428?text=Olá! Gostaria de fazer uma encomenda de caricatura." class="btn">Encomendar Agora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Sua <span>Caricatura</span> Profissional em Minutos</h1>
+                    <p>Transforme suas fotos em caricaturas divertidas e personalizadas. Perfeito para presentear, eventos corporativos ou apenas para se divertir!</p>
+                    <div class="hero-btns">
+                        <a href="#portfolio" class="btn">Ver Portfólio</a>
+                        <a href="#contato" class="btn btn-secondary">Fazer Encomenda</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="banner1.jpg" alt="Exemplo de caricatura">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slider Section -->
+    <section class="slider-section">
+        <div class="container">
+            <h2 class="section-title">Nossos Trabalhos</h2>
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide">
+                        <img src="um.jpg" alt="Caricatura 1">
+                        <div class="slide-caption">
+                            <h3>Caricatura Individual</h3>
+                            <p>Expressão exagerada e divertida</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="dois.jpg" alt="Caricatura de Casal">
+                        <div class="slide-caption">
+                           <h3>Caricatura Infantil</h3>
+                            <p>Inocência e alegria capturadas</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="tres.jpg" alt="Caricatura Infantil">
+                        <div class="slide-caption">
+                            <h3>Caricatura Individual</h3>
+                            <p>Expressão exagerada e divertida</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="quatro.jpg" alt="Caricatura para Presente">
+                        <div class="slide-caption">
+                            <h3>Caricatura para Presente</h3>
+                            <p>Presenteie com originalidade</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="cinco.jpg" alt="Caricatura de Noivos">
+                        <div class="slide-caption">
+                            <h3>Caricatura Infantil</h3>
+                            <p>Inocência e alegria capturadas</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="slider-nav">
+                <span class="slider-dot active" data-slide="0"></span>
+                <span class="slider-dot" data-slide="1"></span>
+                <span class="slider-dot" data-slide="2"></span>
+                <span class="slider-dot" data-slide="3"></span>
+                <span class="slider-dot" data-slide="4"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="container">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <div class="services">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>Caricatura Individual</h3>
+                <p>Uma caricatura divertida de uma pessoa, perfeita para presentear.</p>
+                <div class="service-price">A partir de R$ 19,99</div>
+                <a href="https://wa.me/5514991989428?text=Olá! Gostaria de encomendar uma caricatura individual." class="btn">Encomendar</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Caricatura em Casal ou Grupo</h3>
+                <p>Várias pessoas em uma única caricatura, ideal para famílias e amigos.</p>
+                <div class="service-price">A partir de R$ 29,99</div>
+                <a href="https://wa.me/5514991989428?text=Olá! Gostaria de encomendar uma caricatura de casal/grupo." class="btn">Encomendar</a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <h3>Eventos Corporativos</h3>
+                <p>Caricaturas ao vivo para eventos, feiras e convenções.</p>
+                <div class="service-price">Sob consulta</div>
+                <a href="https://wa.me/5514991989428?text=Olá! Gostaria de solicitar um orçamento para evento corporativo." class="btn">Solicitar Orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Nosso Portfólio</h2>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="individual">Individuais</button>
+                <button class="filter-btn" data-filter="casal">Casais</button>
+                <button class="filter-btn" data-filter="familia">Famílias</button>
+                <button class="filter-btn" data-filter="Desenho">Desenho</button>
+                <button class="filter-btn" data-filter="Times">Times</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="individual">
+                    <img src="ilustracao.jpg" alt="Caricatura Ilustracão">
+                    <div class="portfolio-overlay">
+                        <h3>Caricatura Individual</h3>
+                        <p>Homem com expressão exagerada</p>
+                    </div>
+                </div>
+                
+               <div class="portfolio-item" data-category="Individual">
+    <img src="dois.jpg" alt="Caricatura Individual">
+    <div class="portfolio-overlay">
+        <h3>Caricatura Individual</h3>
+        <p>Homem com expressão exagerada</p>
+        
+    </div>
+</div>
+                <div class="portfolio-item" data-category="casal">
+                    <img src="casal.png" alt="Caricatura de Times">
+                    <div class="portfolio-overlay">
+                        <h3>Caricatura de Casal</h3>
+                        <p>Casais apaixonados com traços divertidos</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="familia">
+                    <img src="famila3.jpg" alt="Caricatura de Familia">
+                    <div class="portfolio-overlay">
+                        <h3>Família</h3>
+                        <p>Família com 3 membros em estilo cartoon</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="Desenho">
+                    <img src="desenho1.jpg" alt="Caricatura em Desenho">
+                    <div class="portfolio-overlay">
+                        <h3>Desenho</h3>
+                        <p>Caricaturas em Forma de Desenho</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="individual">
+                    <img src="um.jpg" alt="Caricatura feminina">
+                    <div class="portfolio-overlay">
+                        <h3>Caricatura Feminina</h3>
+                        <p>Mulher com traços suaves e expressivos</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="Times">
+                    <img src="pal.png" alt="Caricatura de Times">
+                    <div class="portfolio-overlay">
+                        <h3>Times</h3>
+                        <p>Aventura e diversão</p>
+                    </div>
+                </div>
+
+                 <div class="portfolio-item" data-category="Times">
+                    <img src="sp.png" alt="Caricatura de Times">
+                    <div class="portfolio-overlay">
+                        <h3>Times</h3>
+                        <p>Aventura e diversão</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="Times">
+                    <img src="time4.png" alt="Caricatura de Times">
+                    <div class="portfolio-overlay">
+                        <h3>Times</h3>
+                        <p>Aventura e diversão</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo -->
+    <section id="processo" class="process">
+        <div class="container">
+            <h2 class="section-title">Como Funciona</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Envie sua Foto</h3>
+                    <p>Envie uma foto de boa qualidade pelo formulário de contato</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Escolha o Estilo</h3>
+                    <p>Selecione o tipo de caricatura que deseja (individual, grupo, etc.)</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Aprovação do Rascunho</h3>
+                    <p>Enviaremos um rascunho para sua aprovação antes de finalizar</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Receba sua Caricatura</h3>
+                    <p>Após o pagamento, receba sua caricatura digital em alta resolução</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    Quanto tempo leva para receber minha caricatura?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    <p>O tempo médio de entrega é de 1 a 3 dias úteis, dependendo do pacote escolhido e da complexidade do pedido.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    Preciso pagar antes de ver a arte?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    <p>Sim, solicitamos o pagamento antecipado para iniciar o trabalho. No entanto, você terá a oportunidade de solicitar revisões após ver a versão inicial da sua caricatura.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    Que tipo de foto devo enviar?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    <p>Recomendamos fotos com boa iluminação, onde seu rosto esteja visível e com expressão clara. Fotos em alta resolução ajudam nossos artistas a capturar melhor os detalhes.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    Posso pedir alterações na caricatura?
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-resposta">
+                    <p>Sim! Cada pacote inclui um número específico de revisões. Se precisar de mais alterações além do incluído no seu pacote, podemos negociar revisões adicionais por uma pequena taxa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">O que Nossos Clientes Dizem</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-text">"Fiquei impressionado com a qualidade da caricatura! Capturaram perfeitamente minha expressão e ainda adicionaram um toque humorístico. Superou minhas expectativas!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Roberto Silva</h4>
+                            <p>Presente para aniversário</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Contratei para um evento corporativo e foi um sucesso! Os participantes adoraram as caricaturas e criou um ambiente descontraído. Profissionalismo total!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Mariana Costa</h4>
+                            <p>Evento corporativo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"Encomendei uma caricatura da minha família e ficou incrível! Todos os detalhes foram capturados com precisão e humor. Virei cliente fiel!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Cliente" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Carlos Mendes</h4>
+                            <p>Caricatura em família</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-nav">
+                    <span class="testimonial-dot active" data-slide="0"></span>
+                    <span class="testimonial-dot" data-slide="1"></span>
+                    <span class="testimonial-dot" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2 class="section-title">Faça sua Encomenda</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Telefone</h3>
+                            <p>(14) 99198-9428</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>E-mail</h3>
+                            <p>contato@caricaturasexpress.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Horário de Atendimento</h3>
+                            <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 13h</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Localização</h3>
+                            <p>Atendimento online - Entregamos para todo o Brasil</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Botão de Encomenda WhatsApp -->
+                    <a href="https://wa.me/5514991989428?text=Olá! Gostaria de fazer uma encomenda de caricatura." class="whatsapp-order-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Fazer Encomenda via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Studio PS</h3>
+                    <p>Transformamos suas fotos em caricaturas divertidas e personalizadas com qualidade e rapidez.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/5514991989428"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#portfolio">Portfólio</a></li>
+                        <li><a href="#processo">Como Funciona</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Serviços</h3>
+                    <ul>
+                        <li><a href="#">Caricatura Individual</a></li>
+                        <li><a href="#">Caricatura de Casal</a></li>
+                        <li><a href="#">Caricatura em Grupo</a></li>
+                        <li><a href="#">Caricatura em Desenhos</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Studio PS. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slider principal
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        const slider = document.querySelector('.slider');
+        
+        function showSlide(n) {
+            // Atualiza o slide atual
+            currentSlide = n;
+            
+            // Ajusta se estiver fora dos limites
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+            if (currentSlide < 0) {
+                currentSlide = slides.length - 1;
+            }
+            
+            // Move o slider
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Atualiza os dots
+            sliderDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Adiciona evento de clique aos dots
+        sliderDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        // Botões de navegação
+        document.querySelector('.prev-btn').addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+        });
+        
+        document.querySelector('.next-btn').addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+        });
+        
+        // Alterna automaticamente os slides a cada 5 segundos
+        setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000);
+        
+        // Filtro do portfólio
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove a classe active de todos os botões
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Adiciona a classe active ao botão clicado
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const items = document.querySelectorAll('.portfolio-item');
+                
+                items.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Slider de depoimentos
+        let currentTestimonial = 0;
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        
+        function showTestimonial(n) {
+            // Esconde todos os slides
+            testimonialSlides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Remove a classe active de todos os dots
+            testimonialDots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            // Atualiza o slide atual
+            currentTestimonial = n;
+            
+            // Mostra o slide atual
+            if (testimonialSlides[currentTestimonial]) {
+                testimonialSlides[currentTestimonial].classList.add('active');
+                testimonialDots[currentTestimonial].classList.add('active');
+            }
+        }
+        
+        // Adiciona evento de clique aos dots
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showTestimonial(index);
+            });
+        });
+        
+        // Alterna automaticamente os slides a cada 5 segundos
+        setInterval(() => {
+            let nextSlide = currentTestimonial + 1;
+            if (nextSlide >= testimonialSlides.length) {
+                nextSlide = 0;
+            }
+            showTestimonial(nextSlide);
+        }, 5000);
+        
+        // FAQ - Funcionalidade de abrir/fechar
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const pergunta = item.querySelector('.faq-pergunta');
+                
+                pergunta.addEventListener('click', () => {
+                    // Fecha todos os outros itens
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Alterna o item clicado
+                    item.classList.toggle('active');
+                });
+            });
+        });
+        
+        // Suaviza o scroll para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
